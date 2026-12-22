@@ -1,31 +1,42 @@
-function AppHeader({ author, currentFontSize, onFontSizeChange }) {
-    const sizes = [
-        { key: "small", iconSize: "12px", label: "Ma³a czcionka" },
-        { key: "medium", iconSize: "16px", label: "Œrednia czcionka" },
-        { key: "large", iconSize: "22px", label: "Du¿a czcionka" },
-    ];
+import { useContext } from "react";
+import { FontContext } from "./FontProvider";
 
-    return (
-        <header className="app-header">
-            <div className="author">
-                Autor: <strong>{author}</strong>
-            </div>
-            <div className="font-controls" role="group" aria-label="Wybór rozmiaru czcionki">
-                {sizes.map((item) => (
-                    <button
-                        key={item.key}
-                        type="button"
-                        title={item.label}
-                        className={`font-btn ${currentFontSize === item.key ? "active" : ""}`}
-                        style={{ fontSize: item.iconSize }}
-                        onClick={() => onFontSizeChange(item.key)}
-                    >
-                        A
-                    </button>
-                ))}
-            </div>
-        </header>
-    );
+function AppHeader({ author }) {
+  const { fontSize, setFontSize } = useContext(FontContext);
+
+  return (
+    <header className="app-header">
+      <div className="author">
+        Autor: <strong>{author}</strong>
+      </div>
+      <div className="font-controls">
+        <button
+          type="button"
+          className={`font-btn ${fontSize === "13px" ? "active" : ""}`}
+          style={{ fontSize: "12px" }}
+          onClick={() => setFontSize("13px")}
+        >
+          A
+        </button>
+        <button
+          type="button"
+          className={`font-btn ${fontSize === "16px" ? "active" : ""}`}
+          style={{ fontSize: "16px" }}
+          onClick={() => setFontSize("16px")}
+        >
+          A
+        </button>
+        <button
+          type="button"
+          className={`font-btn ${fontSize === "20px" ? "active" : ""}`}
+          style={{ fontSize: "22px" }}
+          onClick={() => setFontSize("20px")}
+        >
+          A
+        </button>
+      </div>
+    </header>
+  );
 }
 
 export default AppHeader;

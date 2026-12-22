@@ -138,3 +138,8 @@ body {
     .restore-btn:hover {
         background-color: #dbeafe;
     }
+
+
+.status-row {
+  margin-bottom: 1.25rem;
+}
